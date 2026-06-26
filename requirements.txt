@@ -1,0 +1,7 @@
+descope==2.4.0
+fastmcp==3.4.2
+google-api-python-client==2.196.0
+google-auth-oauthlib==1.4.0
+llama-index==0.14.22
+llama-index-tools-mcp==0.4.8
+python-dotenv==1.2.2

@@ -1,0 +1,1410 @@
+{
+  "contents": {
+    "startTask": "6",
+    "tasks": {
+      "0": {
+        "action": "logged-in",
+        "arguments": {
+          "externalTokenConnector": {
+            "type": "inline",
+            "value": ""
+          },
+          "oidcAnonymous": {
+            "type": "inline",
+            "value": false
+          },
+          "output": {
+            "type": "inline",
+            "value": null
+          },
+          "refreshCookieName": {
+            "type": "inline",
+            "value": ""
+          },
+          "sessionCookieName": {
+            "type": "inline",
+            "value": ""
+          }
+        },
+        "id": "0",
+        "name": "End",
+        "next": {},
+        "type": "automated",
+        "view": {
+          "x": 1320,
+          "y": 264
+        }
+      },
+      "1": {
+        "action": "sign-up-or-in-otp-email",
+        "arguments": {
+          "extraTemplateVals": {
+            "type": "inline",
+            "value": ""
+          },
+          "providerId": {
+            "type": "inline",
+            "value": ""
+          },
+          "templateId": {
+            "type": "inline",
+            "value": ""
+          }
+        },
+        "id": "1",
+        "name": "Sign Up or In / OTP / Email",
+        "next": {
+          "rules": [
+            {
+              "interactionId": "success",
+              "taskId": "2"
+            }
+          ]
+        },
+        "type": "automated",
+        "view": {
+          "x": 0,
+          "y": -36
+        }
+      },
+      "2": {
+        "allInputKeys": [
+          "code"
+        ],
+        "calculatedInputKeys": true,
+        "contextKeys": [
+          "sentTo.maskedEmail"
+        ],
+        "id": "2",
+        "inputsMetadata": [
+          {
+            "displayName": "One Time Code",
+            "key": "code"
+          }
+        ],
+        "name": "Verify OTP",
+        "next": {
+          "rules": [
+            {
+              "interactionId": "resend",
+              "taskId": "1"
+            },
+            {
+              "interactionId": "oneTimeCodeId",
+              "taskId": "3"
+            }
+          ]
+        },
+        "screenId": "SC3FD6ugN4KJ8y2AnqhQERV1k5uC4",
+        "type": "screen",
+        "view": {
+          "x": 396,
+          "y": -48
+        }
+      },
+      "3": {
+        "action": "verify-code-otp-email",
+        "id": "3",
+        "name": "Verify Code / OTP / Email",
+        "next": {
+          "rules": [
+            {
+              "interactionId": "success",
+              "taskId": "9"
+            }
+          ]
+        },
+        "type": "automated",
+        "view": {
+          "x": 432,
+          "y": 240
+        }
+      },
+      "4": {
+        "action": "outbound-api-app-connect",
+        "arguments": {
+          "defaultOutboundOAuthAppId": {
+            "type": "inline",
+            "value": "weather-api-key"
+          }
+        },
+        "errorHandlingV2": {
+          "OutboundAPIAppConnectFailed": {
+            "errorHandlingType": "automatic"
+          }
+        },
+        "id": "4",
+        "name": "Outbound App / Connect API key",
+        "next": {
+          "rules": [
+            {
+              "interactionId": "success",
+              "taskId": "10"
+            }
+          ]
+        },
+        "type": "automated",
+        "view": {
+          "x": 924,
+          "y": 96
+        }
+      },
+      "6": {
+        "conditions": [
+          {
+            "atomicConditions": [
+              {
+                "operator": "is-true",
+                "predicate": {
+                  "type": "inline",
+                  "value": ""
+                },
+                "target": {
+                  "type": "context",
+                  "value": "user.loggedIn"
+                }
+              }
+            ],
+            "interactionId": "s52u6z69e",
+            "name": "True"
+          },
+          {
+            "interactionId": "ELSE",
+            "name": "False"
+          }
+        ],
+        "id": "6",
+        "name": "Is the user logged in?",
+        "next": {
+          "rules": [
+            {
+              "interactionId": "s52u6z69e",
+              "taskId": "7"
+            },
+            {
+              "interactionId": "ELSE",
+              "taskId": "8"
+            }
+          ]
+        },
+        "type": "condition",
+        "view": {
+          "x": 132,
+          "y": -348
+        }
+      },
+      "7": {
+        "action": "loadUser",
+        "id": "7",
+        "name": "Load User",
+        "next": {
+          "rules": [
+            {
+              "interactionId": "success",
+              "taskId": "9"
+            }
+          ]
+        },
+        "type": "automated",
+        "view": {
+          "x": 744,
+          "y": -360
+        }
+      },
+      "8": {
+        "allInputKeys": [
+          "email"
+        ],
+        "calculatedInputKeys": true,
+        "clientScripts": [],
+        "componentsConditions": [],
+        "componentsConnectors": {},
+        "connectorComponentProps": {},
+        "dynamicSelects": {},
+        "htmlTemplate": {
+          "1sMmkeVxVT": {
+            "custom": {},
+            "displayName": "Error Message",
+            "hidden": false,
+            "isCanvas": false,
+            "linkedNodes": {},
+            "nodes": [],
+            "parent": "ROOT",
+            "props": {
+              "align": "center",
+              "data-type": "error-message",
+              "full-width": false,
+              "id": "1sMmkeVxVT",
+              "italic": false,
+              "link-target-blank": true,
+              "mode": "error",
+              "text-align": "center",
+              "variant": "body1"
+            },
+            "type": {
+              "resolvedName": "ErrorMessage"
+            }
+          },
+          "LmrSIGOWZb": {
+            "custom": {},
+            "displayName": "Text",
+            "hidden": false,
+            "isCanvas": false,
+            "linkedNodes": {},
+            "nodes": [],
+            "parent": "ROOT",
+            "props": {
+              "align": "center",
+              "children": "Enter Your Email\n\n",
+              "full-width": false,
+              "id": "LmrSIGOWZb",
+              "isEnriched": true,
+              "italic": false,
+              "link-target-blank": true,
+              "mode": "primary",
+              "text-align": "center",
+              "tooltipText": "Tooltip text",
+              "variant": "body1"
+            },
+            "type": {
+              "resolvedName": "Text"
+            }
+          },
+          "ROOT": {
+            "custom": {},
+            "displayName": "Container",
+            "hidden": false,
+            "isCanvas": true,
+            "linkedNodes": {},
+            "nodes": [
+              "LmrSIGOWZb",
+              "ooscDssC_w",
+              "qfwyVQVd52",
+              "1sMmkeVxVT"
+            ],
+            "props": {
+              "align": "center",
+              "background": "",
+              "data-editor-type": "container",
+              "direction": "column",
+              "id": "ROOT",
+              "justify": "center",
+              "paddingX": "4",
+              "paddingY": "8",
+              "space-between": "md",
+              "spaceBetween": "4",
+              "st-items-grow": 0,
+              "width": "100%"
+            },
+            "type": {
+              "resolvedName": "Container"
+            }
+          },
+          "ooscDssC_w": {
+            "custom": {
+              "type": "input"
+            },
+            "displayName": "Email Input",
+            "hidden": false,
+            "isCanvas": false,
+            "linkedNodes": {},
+            "nodes": [],
+            "parent": "ROOT",
+            "props": {
+              "bordered": true,
+              "copy-to-clipboard": false,
+              "data-errormessage-pattern-mismatch": "Must be a valid email",
+              "data-errormessage-value-missing": "Please fill out this field.",
+              "external-input": false,
+              "full-width": true,
+              "id": "ooscDssC_w",
+              "label": "Email",
+              "label-type": "static",
+              "max": 100,
+              "name": "email",
+              "pattern": "^[\\w\\.\\%\\+\\-']+@[\\w\\.\\-]+\\.[A-Za-z]{2,}$",
+              "placeholder": "Email",
+              "required": false,
+              "size": "md",
+              "type": "email"
+            },
+            "type": {
+              "resolvedName": "EmailInput"
+            }
+          },
+          "qfwyVQVd52": {
+            "custom": {
+              "type": "button"
+            },
+            "displayName": "Button",
+            "hidden": false,
+            "isCanvas": false,
+            "linkedNodes": {},
+            "nodes": [],
+            "parent": "ROOT",
+            "props": {
+              "children": "Continue",
+              "color": "primary",
+              "data-type": "button",
+              "formNoValidate": false,
+              "full-width": false,
+              "id": "qfwyVQVd52",
+              "shape": "",
+              "size": "md",
+              "tooltipText": "Tooltip text",
+              "variant": "contained"
+            },
+            "type": {
+              "resolvedName": "Button"
+            }
+          }
+        },
+        "id": "8",
+        "inputKeys": [
+          "email"
+        ],
+        "inputsMetadata": [
+          {
+            "displayName": "Email Input",
+            "key": "email"
+          }
+        ],
+        "interactions": [
+          {
+            "id": "qfwyVQVd52",
+            "label": "Continue",
+            "type": "button"
+          }
+        ],
+        "name": "Enter Email",
+        "next": {
+          "rules": [
+            {
+              "interactionId": "qfwyVQVd52",
+              "taskId": "1"
+            }
+          ]
+        },
+        "recoveryCodesData": [],
+        "screenId": "SC3FDBULMsUhnt2y3n9FxKmKZ2FOy",
+        "type": "screen",
+        "view": {
+          "x": 516,
+          "y": -204
+        }
+      },
+      "9": {
+        "allInputKeys": [
+          "apiKey"
+        ],
+        "calculatedInputKeys": true,
+        "clientScripts": [],
+        "componentsConditions": [],
+        "componentsConnectors": {},
+        "connectorComponentProps": {},
+        "dynamicSelects": {},
+        "htmlTemplate": {
+          "1sMmkeVxVT": {
+            "custom": {},
+            "displayName": "Error Message",
+            "hidden": false,
+            "isCanvas": false,
+            "linkedNodes": {},
+            "nodes": [],
+            "parent": "ROOT",
+            "props": {
+              "align": "center",
+              "data-type": "error-message",
+              "full-width": false,
+              "id": "1sMmkeVxVT",
+              "italic": false,
+              "link-target-blank": true,
+              "mode": "error",
+              "text-align": "center",
+              "variant": "body1"
+            },
+            "type": {
+              "resolvedName": "ErrorMessage"
+            }
+          },
+          "QzJHB8E1Bx": {
+            "custom": {},
+            "displayName": "Text",
+            "hidden": false,
+            "isCanvas": false,
+            "linkedNodes": {},
+            "nodes": [],
+            "parent": "ROOT",
+            "props": {
+              "children": "Add your WeatherApi.com API Key\n\n",
+              "full-width": false,
+              "id": "QzJHB8E1Bx",
+              "isEnriched": true,
+              "italic": false,
+              "link-target-blank": true,
+              "mode": "primary",
+              "text-align": "center",
+              "tooltipText": "Tooltip text",
+              "variant": "body1"
+            },
+            "type": {
+              "resolvedName": "Text"
+            }
+          },
+          "ROOT": {
+            "custom": {},
+            "displayName": "Container",
+            "hidden": false,
+            "isCanvas": true,
+            "linkedNodes": {},
+            "nodes": [
+              "QzJHB8E1Bx",
+              "ZJVMCDyZzr",
+              "sReHOhT_OP",
+              "1sMmkeVxVT"
+            ],
+            "props": {
+              "align": "center",
+              "background": "",
+              "data-editor-type": "container",
+              "direction": "column",
+              "id": "ROOT",
+              "justify": "center",
+              "paddingX": "4",
+              "paddingY": "8",
+              "space-between": "md",
+              "spaceBetween": "4",
+              "st-items-grow": 0,
+              "width": "100%"
+            },
+            "type": {
+              "resolvedName": "Container"
+            }
+          },
+          "ZJVMCDyZzr": {
+            "custom": {
+              "contextKey": "apiKey",
+              "type": "input"
+            },
+            "displayName": "API Key",
+            "hidden": false,
+            "isCanvas": false,
+            "linkedNodes": {},
+            "nodes": [],
+            "parent": "ROOT",
+            "props": {
+              "bordered": true,
+              "copy-to-clipboard": false,
+              "data-errormessage-value-missing": "Please fill out this field.",
+              "full-width": true,
+              "id": "ZJVMCDyZzr",
+              "label": "API Key",
+              "label-type": "static",
+              "max": 100,
+              "name": "apiKey",
+              "placeholder": "API Key",
+              "required": false,
+              "size": "md",
+              "type": "password"
+            },
+            "type": {
+              "resolvedName": "APIKeyInput"
+            }
+          },
+          "sReHOhT_OP": {
+            "custom": {
+              "type": "button"
+            },
+            "displayName": "Button",
+            "hidden": false,
+            "isCanvas": false,
+            "linkedNodes": {},
+            "nodes": [],
+            "parent": "ROOT",
+            "props": {
+              "auto-submit": true,
+              "children": "Save",
+              "color": "primary",
+              "data-opt-in-last-used-auth": false,
+              "data-type": "button",
+              "formNoValidate": false,
+              "full-width": false,
+              "id": "sReHOhT_OP",
+              "shape": "",
+              "size": "md",
+              "tooltipText": "Tooltip text",
+              "variant": "contained"
+            },
+            "type": {
+              "resolvedName": "Button"
+            }
+          }
+        },
+        "id": "9",
+        "inputKeys": [
+          "apiKey"
+        ],
+        "inputsMetadata": [
+          {
+            "displayName": "API Key",
+            "key": "apiKey"
+          }
+        ],
+        "interactions": [
+          {
+            "id": "sReHOhT_OP",
+            "label": "Save",
+            "type": "button"
+          }
+        ],
+        "name": "Enter Weather API key",
+        "next": {
+          "rules": [
+            {
+              "interactionId": "sReHOhT_OP",
+              "taskId": "4"
+            }
+          ]
+        },
+        "recoveryCodesData": [],
+        "screenId": "SC3FDDn2qcHSdMPm7ox4tyN1xRUpm",
+        "type": "screen",
+        "view": {
+          "x": 984,
+          "y": -84
+        }
+      },
+      "10": {
+        "allInputKeys": [],
+        "calculatedInputKeys": true,
+        "clientScripts": [],
+        "componentsConditions": [],
+        "componentsConnectors": {},
+        "connectorComponentProps": {},
+        "dynamicSelects": {},
+        "htmlTemplate": {
+          "1sMmkeVxVT": {
+            "custom": {},
+            "displayName": "Error Message",
+            "hidden": false,
+            "isCanvas": false,
+            "linkedNodes": {},
+            "nodes": [],
+            "parent": "ROOT",
+            "props": {
+              "align": "center",
+              "data-type": "error-message",
+              "full-width": false,
+              "id": "1sMmkeVxVT",
+              "italic": false,
+              "link-target-blank": true,
+              "mode": "error",
+              "text-align": "center",
+              "variant": "body1"
+            },
+            "type": {
+              "resolvedName": "ErrorMessage"
+            }
+          },
+          "ROOT": {
+            "custom": {},
+            "displayName": "Container",
+            "hidden": false,
+            "isCanvas": true,
+            "linkedNodes": {},
+            "nodes": [
+              "UkS2Wuyewr",
+              "iXAWq_Nwll",
+              "1sMmkeVxVT"
+            ],
+            "props": {
+              "align": "center",
+              "background": "",
+              "data-editor-type": "container",
+              "direction": "column",
+              "id": "ROOT",
+              "justify": "center",
+              "paddingX": "4",
+              "paddingY": "8",
+              "space-between": "md",
+              "spaceBetween": "4",
+              "st-items-grow": 0,
+              "width": "100%"
+            },
+            "type": {
+              "resolvedName": "Container"
+            }
+          },
+          "UkS2Wuyewr": {
+            "custom": {},
+            "displayName": "Text",
+            "hidden": false,
+            "isCanvas": false,
+            "linkedNodes": {},
+            "nodes": [],
+            "parent": "ROOT",
+            "props": {
+              "children": "API key saved successfully!\n\n",
+              "full-width": false,
+              "id": "UkS2Wuyewr",
+              "isEnriched": true,
+              "italic": false,
+              "link-target-blank": true,
+              "mode": "success",
+              "text-align": "center",
+              "tooltipText": "Tooltip text",
+              "variant": "h3"
+            },
+            "type": {
+              "resolvedName": "Text"
+            }
+          },
+          "iXAWq_Nwll": {
+            "custom": {},
+            "displayName": "Text",
+            "hidden": false,
+            "isCanvas": false,
+            "linkedNodes": {},
+            "nodes": [],
+            "parent": "ROOT",
+            "props": {
+              "children": "(You may close this browser tab.)\n\n",
+              "full-width": false,
+              "id": "iXAWq_Nwll",
+              "isEnriched": true,
+              "italic": false,
+              "link-target-blank": true,
+              "mode": "primary",
+              "text-align": "center",
+              "tooltipText": "Tooltip text",
+              "variant": "body1"
+            },
+            "type": {
+              "resolvedName": "Text"
+            }
+          }
+        },
+        "id": "10",
+        "inputsMetadata": [],
+        "interactions": [],
+        "name": "Success Message",
+        "next": {},
+        "recoveryCodesData": [],
+        "screenId": "SC3FDE44RANaEYuZlCMUpowdQxGZs",
+        "type": "screen",
+        "view": {
+          "x": 912,
+          "y": 288
+        }
+      },
+      "start": {
+        "id": "start",
+        "name": "start",
+        "next": {
+          "rules": [
+            {
+              "taskId": "6"
+            }
+          ]
+        },
+        "view": {
+          "x": -36,
+          "y": -288
+        }
+      }
+    }
+  },
+  "flowId": "connect-weather-api-key",
+  "metadata": {
+    "componentsVersion": "3.14.0",
+    "description": "Simple flow to accept user's weather key",
+    "managementConfig": {
+      "triggers": {
+        "eventTriggers": {}
+      }
+    },
+    "name": "Connect Weather API Key",
+    "sharedInteractions": [
+      {
+        "id": "0.success",
+        "type": "success"
+      },
+      {
+        "id": "2.pnOqEGpL1b",
+        "label": "Choose another authentication method"
+      }
+    ]
+  },
+  "references": {},
+  "screens": [
+    {
+      "contents": {
+        "ROOT": {
+          "custom": {},
+          "displayName": "Container",
+          "hidden": false,
+          "isCanvas": true,
+          "linkedNodes": {},
+          "nodes": [
+            "auED4dEJkJ",
+            "eBGiu9cYSb",
+            "yZNZ2ZVVu_"
+          ],
+          "props": {
+            "align": "center",
+            "background": "",
+            "data-editor-type": "container",
+            "direction": "column",
+            "id": "ROOT",
+            "justify": "center",
+            "paddingX": "4",
+            "paddingY": "4",
+            "spaceBetween": "5",
+            "width": "100%"
+          },
+          "type": {
+            "resolvedName": "Container"
+          }
+        },
+        "auED4dEJkJ": {
+          "custom": {},
+          "displayName": "Text",
+          "hidden": false,
+          "isCanvas": false,
+          "linkedNodes": {},
+          "nodes": [],
+          "parent": "ROOT",
+          "props": {
+            "children": "We've sent a message containing a 6-digit code to {{sentTo.maskedEmail}}",
+            "full-width": false,
+            "id": "auED4dEJkJ",
+            "italic": false,
+            "mode": "primary",
+            "text-align": "center",
+            "variant": "subtitle1"
+          },
+          "type": {
+            "resolvedName": "Text"
+          }
+        },
+        "eBGiu9cYSb": {
+          "custom": {},
+          "displayName": "Text",
+          "hidden": false,
+          "isCanvas": false,
+          "linkedNodes": {},
+          "nodes": [],
+          "parent": "ROOT",
+          "props": {
+            "children": "Enter Code",
+            "full-width": false,
+            "id": "eBGiu9cYSb",
+            "italic": false,
+            "mode": "primary",
+            "text-align": "center",
+            "variant": "subtitle2"
+          },
+          "type": {
+            "resolvedName": "Text"
+          }
+        },
+        "fyz-aN6hyx": {
+          "custom": {},
+          "displayName": "Error Message",
+          "hidden": false,
+          "isCanvas": false,
+          "linkedNodes": {},
+          "nodes": [],
+          "parent": "thNbUTWOGY",
+          "props": {
+            "color": "error",
+            "data-type": "error-message",
+            "full-width": false,
+            "hide-when-empty": true,
+            "id": "fyz-aN6hyx",
+            "italic": false,
+            "mode": "error",
+            "text-align": "center",
+            "variant": "body1"
+          },
+          "type": {
+            "resolvedName": "ErrorMessage"
+          }
+        },
+        "oOOUcyEOVr": {
+          "custom": {},
+          "displayName": "Container",
+          "hidden": false,
+          "isCanvas": true,
+          "linkedNodes": {},
+          "nodes": [
+            "resend",
+            "pnOqEGpL1b"
+          ],
+          "parent": "yZNZ2ZVVu_",
+          "props": {
+            "align": "start",
+            "background": "#ffffff00",
+            "data-editor-type": "container",
+            "direction": "row",
+            "id": "oOOUcyEOVr",
+            "justify": "center",
+            "paddingX": "5",
+            "paddingY": "0",
+            "spaceBetween": "0",
+            "width": "100%"
+          },
+          "type": {
+            "resolvedName": "Container"
+          }
+        },
+        "oneTimeCodeId": {
+          "custom": {
+            "type": "oneTimeCode"
+          },
+          "displayName": "One Time Code",
+          "hidden": false,
+          "isCanvas": false,
+          "linkedNodes": {},
+          "nodes": [],
+          "parent": "yZNZ2ZVVu_",
+          "props": {
+            "bordered": true,
+            "data-auto-submit": true,
+            "data-errormessage-pattern-mismatch": "Must be a 6 digit number",
+            "digits": 6,
+            "full-width": false,
+            "id": "oneTimeCodeId",
+            "label": "",
+            "name": "code",
+            "required": true,
+            "size": "lg",
+            "type": "tel"
+          },
+          "type": {
+            "resolvedName": "Code"
+          }
+        },
+        "pnOqEGpL1b": {
+          "custom": {
+            "type": "button"
+          },
+          "displayName": "Button",
+          "hidden": false,
+          "isCanvas": false,
+          "linkedNodes": {},
+          "nodes": [],
+          "parent": "oOOUcyEOVr",
+          "props": {
+            "children": "Choose another authentication method",
+            "color": "primary",
+            "data-type": "button",
+            "formNoValidate": true,
+            "full-width": true,
+            "id": "pnOqEGpL1b",
+            "mode": "primary",
+            "size": "sm",
+            "variant": "link"
+          },
+          "type": {
+            "resolvedName": "Button"
+          }
+        },
+        "resend": {
+          "custom": {
+            "type": "button"
+          },
+          "displayName": "Button",
+          "hidden": false,
+          "isCanvas": false,
+          "linkedNodes": {},
+          "nodes": [],
+          "parent": "oOOUcyEOVr",
+          "props": {
+            "children": "Send again",
+            "color": "primary",
+            "data-type": "button",
+            "formNoValidate": true,
+            "full-width": true,
+            "id": "resend",
+            "mode": "primary",
+            "size": "sm",
+            "variant": "link"
+          },
+          "type": {
+            "resolvedName": "Button"
+          }
+        },
+        "thNbUTWOGY": {
+          "custom": {},
+          "displayName": "Container",
+          "hidden": false,
+          "isCanvas": true,
+          "linkedNodes": {},
+          "nodes": [
+            "fyz-aN6hyx"
+          ],
+          "parent": "yZNZ2ZVVu_",
+          "props": {
+            "align": "start",
+            "background": "#ffffff00",
+            "data-editor-type": "container",
+            "direction": "row",
+            "id": "thNbUTWOGY",
+            "justify": "center",
+            "paddingX": "4",
+            "paddingY": "3",
+            "spaceBetween": "1",
+            "width": "100%"
+          },
+          "type": {
+            "resolvedName": "Container"
+          }
+        },
+        "yZNZ2ZVVu_": {
+          "custom": {},
+          "displayName": "Container",
+          "hidden": false,
+          "isCanvas": true,
+          "linkedNodes": {},
+          "nodes": [
+            "oneTimeCodeId",
+            "thNbUTWOGY",
+            "oOOUcyEOVr"
+          ],
+          "parent": "ROOT",
+          "props": {
+            "align": "center",
+            "background": "",
+            "data-editor-type": "container",
+            "direction": "column",
+            "id": "yZNZ2ZVVu_",
+            "justify": "start",
+            "paddingX": "4",
+            "paddingY": "4",
+            "spaceBetween": "1.5",
+            "width": "100%"
+          },
+          "type": {
+            "resolvedName": "Container"
+          }
+        }
+      },
+      "interactions": [
+        {
+          "id": "pnOqEGpL1b",
+          "label": "Choose another authentication method"
+        },
+        {
+          "id": "resend",
+          "label": "Send again"
+        },
+        {
+          "id": "oneTimeCodeId",
+          "label": "Verify OTP code"
+        }
+      ],
+      "screenId": "SC3FD6ugN4KJ8y2AnqhQERV1k5uC4"
+    },
+    {
+      "contents": {
+        "1sMmkeVxVT": {
+          "custom": {},
+          "displayName": "Error Message",
+          "hidden": false,
+          "isCanvas": false,
+          "linkedNodes": {},
+          "nodes": [],
+          "parent": "ROOT",
+          "props": {
+            "align": "center",
+            "data-type": "error-message",
+            "full-width": false,
+            "id": "1sMmkeVxVT",
+            "italic": false,
+            "link-target-blank": true,
+            "mode": "error",
+            "text-align": "center",
+            "variant": "body1"
+          },
+          "type": {
+            "resolvedName": "ErrorMessage"
+          }
+        },
+        "LmrSIGOWZb": {
+          "custom": {},
+          "displayName": "Text",
+          "hidden": false,
+          "isCanvas": false,
+          "linkedNodes": {},
+          "nodes": [],
+          "parent": "ROOT",
+          "props": {
+            "align": "center",
+            "children": "Enter Your Email\n\n",
+            "full-width": false,
+            "id": "LmrSIGOWZb",
+            "isEnriched": true,
+            "italic": false,
+            "link-target-blank": true,
+            "mode": "primary",
+            "text-align": "center",
+            "tooltipText": "Tooltip text",
+            "variant": "body1"
+          },
+          "type": {
+            "resolvedName": "Text"
+          }
+        },
+        "ROOT": {
+          "custom": {},
+          "displayName": "Container",
+          "hidden": false,
+          "isCanvas": true,
+          "linkedNodes": {},
+          "nodes": [
+            "LmrSIGOWZb",
+            "ooscDssC_w",
+            "qfwyVQVd52",
+            "1sMmkeVxVT"
+          ],
+          "props": {
+            "align": "center",
+            "background": "",
+            "data-editor-type": "container",
+            "direction": "column",
+            "id": "ROOT",
+            "justify": "center",
+            "paddingX": "4",
+            "paddingY": "8",
+            "space-between": "md",
+            "spaceBetween": "4",
+            "st-items-grow": 0,
+            "width": "100%"
+          },
+          "type": {
+            "resolvedName": "Container"
+          }
+        },
+        "ooscDssC_w": {
+          "custom": {
+            "type": "input"
+          },
+          "displayName": "Email Input",
+          "hidden": false,
+          "isCanvas": false,
+          "linkedNodes": {},
+          "nodes": [],
+          "parent": "ROOT",
+          "props": {
+            "bordered": true,
+            "copy-to-clipboard": false,
+            "data-errormessage-pattern-mismatch": "Must be a valid email",
+            "data-errormessage-value-missing": "Please fill out this field.",
+            "external-input": false,
+            "full-width": true,
+            "id": "ooscDssC_w",
+            "label": "Email",
+            "label-type": "static",
+            "max": 100,
+            "name": "email",
+            "pattern": "^[\\w\\.\\%\\+\\-']+@[\\w\\.\\-]+\\.[A-Za-z]{2,}$",
+            "placeholder": "Email",
+            "required": false,
+            "size": "md",
+            "type": "email"
+          },
+          "type": {
+            "resolvedName": "EmailInput"
+          }
+        },
+        "qfwyVQVd52": {
+          "custom": {
+            "type": "button"
+          },
+          "displayName": "Button",
+          "hidden": false,
+          "isCanvas": false,
+          "linkedNodes": {},
+          "nodes": [],
+          "parent": "ROOT",
+          "props": {
+            "children": "Continue",
+            "color": "primary",
+            "data-type": "button",
+            "formNoValidate": false,
+            "full-width": false,
+            "id": "qfwyVQVd52",
+            "shape": "",
+            "size": "md",
+            "tooltipText": "Tooltip text",
+            "variant": "contained"
+          },
+          "type": {
+            "resolvedName": "Button"
+          }
+        }
+      },
+      "interactions": [
+        {
+          "id": "qfwyVQVd52",
+          "label": "Continue",
+          "type": "button"
+        }
+      ],
+      "screenId": "SC3FDBULMsUhnt2y3n9FxKmKZ2FOy"
+    },
+    {
+      "contents": {
+        "1sMmkeVxVT": {
+          "custom": {},
+          "displayName": "Error Message",
+          "hidden": false,
+          "isCanvas": false,
+          "linkedNodes": {},
+          "nodes": [],
+          "parent": "ROOT",
+          "props": {
+            "align": "center",
+            "data-type": "error-message",
+            "full-width": false,
+            "id": "1sMmkeVxVT",
+            "italic": false,
+            "link-target-blank": true,
+            "mode": "error",
+            "text-align": "center",
+            "variant": "body1"
+          },
+          "type": {
+            "resolvedName": "ErrorMessage"
+          }
+        },
+        "QzJHB8E1Bx": {
+          "custom": {},
+          "displayName": "Text",
+          "hidden": false,
+          "isCanvas": false,
+          "linkedNodes": {},
+          "nodes": [],
+          "parent": "ROOT",
+          "props": {
+            "children": "Add your WeatherApi.com API Key\n\n",
+            "full-width": false,
+            "id": "QzJHB8E1Bx",
+            "isEnriched": true,
+            "italic": false,
+            "link-target-blank": true,
+            "mode": "primary",
+            "text-align": "center",
+            "tooltipText": "Tooltip text",
+            "variant": "body1"
+          },
+          "type": {
+            "resolvedName": "Text"
+          }
+        },
+        "ROOT": {
+          "custom": {},
+          "displayName": "Container",
+          "hidden": false,
+          "isCanvas": true,
+          "linkedNodes": {},
+          "nodes": [
+            "QzJHB8E1Bx",
+            "ZJVMCDyZzr",
+            "sReHOhT_OP",
+            "1sMmkeVxVT"
+          ],
+          "props": {
+            "align": "center",
+            "background": "",
+            "data-editor-type": "container",
+            "direction": "column",
+            "id": "ROOT",
+            "justify": "center",
+            "paddingX": "4",
+            "paddingY": "8",
+            "space-between": "md",
+            "spaceBetween": "4",
+            "st-items-grow": 0,
+            "width": "100%"
+          },
+          "type": {
+            "resolvedName": "Container"
+          }
+        },
+        "ZJVMCDyZzr": {
+          "custom": {
+            "contextKey": "apiKey",
+            "type": "input"
+          },
+          "displayName": "API Key",
+          "hidden": false,
+          "isCanvas": false,
+          "linkedNodes": {},
+          "nodes": [],
+          "parent": "ROOT",
+          "props": {
+            "bordered": true,
+            "copy-to-clipboard": false,
+            "data-errormessage-value-missing": "Please fill out this field.",
+            "full-width": true,
+            "id": "ZJVMCDyZzr",
+            "label": "API Key",
+            "label-type": "static",
+            "max": 100,
+            "name": "apiKey",
+            "placeholder": "API Key",
+            "required": false,
+            "size": "md",
+            "type": "password"
+          },
+          "type": {
+            "resolvedName": "APIKeyInput"
+          }
+        },
+        "sReHOhT_OP": {
+          "custom": {
+            "type": "button"
+          },
+          "displayName": "Button",
+          "hidden": false,
+          "isCanvas": false,
+          "linkedNodes": {},
+          "nodes": [],
+          "parent": "ROOT",
+          "props": {
+            "auto-submit": true,
+            "children": "Save",
+            "color": "primary",
+            "data-opt-in-last-used-auth": false,
+            "data-type": "button",
+            "formNoValidate": false,
+            "full-width": false,
+            "id": "sReHOhT_OP",
+            "shape": "",
+            "size": "md",
+            "tooltipText": "Tooltip text",
+            "variant": "contained"
+          },
+          "type": {
+            "resolvedName": "Button"
+          }
+        }
+      },
+      "interactions": [
+        {
+          "id": "sReHOhT_OP",
+          "label": "Save",
+          "type": "button"
+        }
+      ],
+      "screenId": "SC3FDDn2qcHSdMPm7ox4tyN1xRUpm"
+    },
+    {
+      "contents": {
+        "1sMmkeVxVT": {
+          "custom": {},
+          "displayName": "Error Message",
+          "hidden": false,
+          "isCanvas": false,
+          "linkedNodes": {},
+          "nodes": [],
+          "parent": "ROOT",
+          "props": {
+            "align": "center",
+            "data-type": "error-message",
+            "full-width": false,
+            "id": "1sMmkeVxVT",
+            "italic": false,
+            "link-target-blank": true,
+            "mode": "error",
+            "text-align": "center",
+            "variant": "body1"
+          },
+          "type": {
+            "resolvedName": "ErrorMessage"
+          }
+        },
+        "ROOT": {
+          "custom": {},
+          "displayName": "Container",
+          "hidden": false,
+          "isCanvas": true,
+          "linkedNodes": {},
+          "nodes": [
+            "UkS2Wuyewr",
+            "iXAWq_Nwll",
+            "1sMmkeVxVT"
+          ],
+          "props": {
+            "align": "center",
+            "background": "",
+            "data-editor-type": "container",
+            "direction": "column",
+            "id": "ROOT",
+            "justify": "center",
+            "paddingX": "4",
+            "paddingY": "8",
+            "space-between": "md",
+            "spaceBetween": "4",
+            "st-items-grow": 0,
+            "width": "100%"
+          },
+          "type": {
+            "resolvedName": "Container"
+          }
+        },
+        "UkS2Wuyewr": {
+          "custom": {},
+          "displayName": "Text",
+          "hidden": false,
+          "isCanvas": false,
+          "linkedNodes": {},
+          "nodes": [],
+          "parent": "ROOT",
+          "props": {
+            "children": "API key saved successfully!\n\n",
+            "full-width": false,
+            "id": "UkS2Wuyewr",
+            "isEnriched": true,
+            "italic": false,
+            "link-target-blank": true,
+            "mode": "success",
+            "text-align": "center",
+            "tooltipText": "Tooltip text",
+            "variant": "h3"
+          },
+          "type": {
+            "resolvedName": "Text"
+          }
+        },
+        "iXAWq_Nwll": {
+          "custom": {},
+          "displayName": "Text",
+          "hidden": false,
+          "isCanvas": false,
+          "linkedNodes": {},
+          "nodes": [],
+          "parent": "ROOT",
+          "props": {
+            "children": "(You may close this browser tab.)\n\n",
+            "full-width": false,
+            "id": "iXAWq_Nwll",
+            "isEnriched": true,
+            "italic": false,
+            "link-target-blank": true,
+            "mode": "primary",
+            "text-align": "center",
+            "tooltipText": "Tooltip text",
+            "variant": "body1"
+          },
+          "type": {
+            "resolvedName": "Text"
+          }
+        }
+      },
+      "screenId": "SC3FDE44RANaEYuZlCMUpowdQxGZs"
+    }
+  ]
+}
